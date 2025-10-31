@@ -1,0 +1,83 @@
+# HR Service Configuration
+
+# Server settings
+server:
+  port: 8081
+  host: "0.0.0.0"
+  timeout: 30s
+
+# Database settings
+database:
+  host: "localhost"
+  port: 5432
+  user: "bpms_user"
+  password: "bpms_pass"
+  dbname: "ai_bpms_hr"
+  sslmode: "disable"
+  max_connections: 25
+  connection_timeout: 5s
+
+# Service settings
+service:
+  name: "hr-service"
+  version: "1.0.0"
+  description: "Human Resources Management Service"
+
+# Cache settings (Redis)
+cache:
+  enabled: true
+  host: "localhost"
+  port: 6379
+  db: 1
+  ttl: 3600  # 1 hour
+
+# Message Queue (NATS)
+nats:
+  url: "nats://localhost:4222"
+  subject_prefix: "hr.service"
+
+# Logging
+logging:
+  level: "info"  # debug, info, warn, error
+  format: "json" # json or text
+
+# HR-specific settings
+hr:
+  # Leave management
+  leave:
+    default_annual_vacation_days: 20
+    default_sick_days: 10
+    default_personal_days: 3
+    carryover_allowed: true
+    max_carryover_days: 5
+    
+  # Performance management
+  performance:
+    review_cycle: "annual"  # quarterly, biannual, annual
+    rating_scale: 5  # 1-5, 1-10, etc.
+    min_rating_for_promotion: 4
+    
+  # Compensation
+  compensation:
+    currency: "USD"
+    salary_review_month: 4  # April
+    bonus_payout_month: 12  # December
+    
+  # Attendance
+  attendance:
+    work_hours_per_day: 8
+    work_days_per_week: 5
+    grace_period_minutes: 5
+    
+  # Training
+  training:
+    mandatory_training_hours_per_year: 40
+    training_request_approval_required: true
+    
+# Email notifications
+email:
+  enabled: true
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  from_address: "hr@company.com"
+  from_name: "HR System"
